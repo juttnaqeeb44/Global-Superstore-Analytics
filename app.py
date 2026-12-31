@@ -19,14 +19,13 @@ st.set_page_config(
 # CUSTOM CSS
 # ==========================================
 
-st.markdown("""
+st.markdown(
 <style>
 
 .stApp {
     background-color: #0E1525;
     color: white;
 }
-
 [data-testid="stSidebar"] {
     background-color: #151F33;
 }
