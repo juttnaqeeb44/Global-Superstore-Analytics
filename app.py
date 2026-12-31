@@ -158,7 +158,14 @@ def load_data():
             + str(available_files)
         )
 
-    df = pd.read_csv(csv_file, encoding="utf-8-sig")
+    # Try several encodings (latin-1 is last because it accepts any byte)
+    for encoding in ["utf-8-sig", "cp1252", "latin-1"]:
+        try:
+            df = pd.read_csv(csv_file, encoding=encoding)
+            break
+        except UnicodeDecodeError:
+            continue
+
     df.columns = df.columns.str.strip()
 
     df["Order Date"] = pd.to_datetime(
@@ -376,22 +383,24 @@ with col1:
 
 with col2:
 
-    st.subheader("3. 🥧 Profit by Category")
+    st.subheader("3. 📊 Profit by Category")
 
     category_data = filtered.groupby(
         "Category", as_index=False
     )["Profit"].sum()
 
-    fig3 = px.pie(
+    # Bar chart, because a pie chart cannot show negative profit
+    fig3 = px.bar(
         category_data,
-        names="Category",
-        values="Profit",
-        hole=0.5,
+        x="Category",
+        y="Profit",
+        color="Category",
         title="Category Profit Distribution",
         template="plotly_dark"
     )
 
     fig3.update_layout(
+        plot_bgcolor="#17243A",
         paper_bgcolor="#17243A"
     )
 
