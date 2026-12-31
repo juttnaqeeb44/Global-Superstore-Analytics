@@ -1,34 +1,33 @@
 
-import streamlit as st
-import pandas as pd
-import plotly.express as px
-
-import plotly.express as px
 
 # ==========================================
-# PAGE CONFIGURATION
+# DOWNLOAD DATASET
 # ==========================================
 
-st.set_page_config(
-    page_title="Global Superstore | Analytics",
-    page_icon="🌎",
-    layout="wide",
-    initial_sidebar_state="expanded"
+csv = filtered.to_csv(index=False).encode("utf-8")
+
+st.download_button(
+    label="📥 Download Filtered Dataset",
+    data=csv,
+    file_name="Global_Superstore_Filtered.csv",
+    mime="text/csv",
+    use_container_width=True
 )
 
 
 # ==========================================
-# CUSTOM CSS
+# FOOTER
 # ==========================================
 
-st.markdown("""
-<style>
+st.divider()
 
-.stApp {
-    background-color: #0E1525;
-    color: white;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #151F33;
-}
+st.markdown(
+    """
+    <div style="text-align:center; color:#8293AE; padding:15px;">
+        🌎 Global Superstore Analytics Dashboard
+        <br>
+        Business Intelligence | Data Analytics | Streamlit
+    </div>
+    """,
+    unsafe_allow_html=True
+)
